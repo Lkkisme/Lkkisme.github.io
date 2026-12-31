@@ -1,369 +1,598 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-page="overview">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kangkai Liang — Physics, Optics &amp; Systems</title>
-  <meta name="description" content="Kangkai Liang — Experimental physicist (UC San Diego Ph.D., Science 2026) and systems builder in infrared optics, Rust/CUDA, and scientific AI.">
+  <title>Kangkai Liang — Experimental Physics, Optics &amp; AI Systems</title>
+  <meta name="description" content="Kangkai Liang — Ph.D. in Chemical Physics (UC San Diego). First single-molecule infrared spectroscopy with STM (Science 2026), theoretical physics, optical simulations, Rust/CUDA systems, and verifiable scientific AI.">
   <link rel="canonical" href="https://lkkisme.github.io/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-
   <meta property="og:type" content="website">
+  <meta property="og:title" content="Kangkai Liang — Experimental Physics, Optics &amp; AI Systems">
+  <meta property="og:description" content="Single-molecule infrared STM (Science 2026), real-time optical simulations, Blackwell CUDA kernels, Rust systems, and self-verifying scientific AI benchmarks.">
   <meta property="og:url" content="https://lkkisme.github.io/">
-  <meta property="og:title" content="Kangkai Liang — Physics, Optics &amp; Systems">
-  <meta property="og:description" content="Single-molecule infrared spectroscopy (Science 2026), Rust/CUDA systems, and verifier-grounded scientific AI evaluations.">
-  <meta property="og:image" content="https://lkkisme.github.io/og-card.png">
+  <meta property="og:image" content="https://lkkisme.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@KangkaiLiang">
-  <meta name="twitter:title" content="Kangkai Liang — Physics, Optics &amp; Systems">
-  <meta name="twitter:description" content="Single-molecule infrared spectroscopy (Science 2026), Rust/CUDA systems, and verifier-grounded scientific AI evaluations.">
-  <meta name="twitter:image" content="https://lkkisme.github.io/og-card.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('theme');
-        if (saved === 'dark' || saved === 'light') {
-          document.documentElement.dataset.theme = saved;
-        }
-      } catch (e) {}
-    })();
-  </script>
-
+  <meta name="twitter:title" content="Kangkai Liang — Experimental Physics, Optics &amp; AI Systems">
+  <meta name="twitter:description" content="Single-molecule infrared STM (Science 2026), real-time optical simulations, Blackwell CUDA, Rust systems, and verifiable scientific AI.">
+  <meta name="twitter:image" content="https://lkkisme.github.io/assets/og-card.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Kangkai Liang",
-    "url": "https://lkkisme.github.io/",
-    "sameAs": [
-      "https://github.com/Lkkisme",
-      "https://scholar.google.com/citations?user=4I97p_oAAAAJ",
-      "https://orcid.org/0000-0001-8434-6743",
-      "https://x.com/KangkaiLiang",
-      "https://www.linkedin.com/in/kangkai-liang-5a5a9a191/"
-    ],
-    "alumniOf": [
-      {
-        "@type": "CollegeOrUniversity",
-        "name": "University of California, San Diego"
-      },
-      {
-        "@type": "CollegeOrUniversity",
-        "name": "Sichuan University"
-      }
-    ],
-    "knowsAbout": [
-      "Single-molecule infrared spectroscopy",
-      "Scanning tunneling microscopy",
-      "Ultrafast optics",
-      "Semiconductor metrology",
-      "Rust and CUDA systems",
-      "Scientific AI evaluation"
-    ]
+    "@type": "ProfilePage",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Kangkai Liang",
+      "alternateName": "梁康楷",
+      "url": "https://lkkisme.github.io/",
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "University of California, San Diego" },
+        { "@type": "CollegeOrUniversity", "name": "Sichuan University" }
+      ],
+      "sameAs": [
+        "https://orcid.org/0000-0001-8434-6743",
+        "https://scholar.google.com/citations?user=4I97p_oAAAAJ",
+        "https://github.com/Lkkisme",
+        "https://www.linkedin.com/in/kangkai-liang-5a5a9a191/",
+        "https://x.com/KangkaiLiang"
+      ]
+    }
   }
   </script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
 </head>
 <body>
-  <div class="page">
-    <header class="topbar" aria-label="Site navigation">
-      <nav class="nav-links">
-        <a href="#publications">Publications</a>
-        <a href="#systems">Systems</a>
-        <a href="#background">Background</a>
-      </nav>
-      <button type="button" class="theme-toggle" id="theme-toggle">Dark</button>
-    </header>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" data-i18n="brand">Kangkai Liang</a>
+      <div class="nav-group">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html" aria-current="page" data-i18n="nav.overview">Overview</a>
+          <a href="research/index.html" data-i18n="nav.research">Research</a>
+          <a href="systems/index.html" data-i18n="nav.systems">Systems</a>
+          <a href="about/index.html" data-i18n="nav.about">About</a>
+        </nav>
+        <div class="nav-actions">
+          <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">中文</button>
+          <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch color theme"></button>
+        </div>
+      </div>
+    </div>
+  </header>
 
-    <main>
-      <section class="identity" aria-labelledby="site-name">
-        <h1 id="site-name">Kangkai Liang</h1>
-        <p class="thesis">
-          Experimental physicist and systems builder working on single-molecule infrared optics, Rust/CUDA software, and scientific AI evaluation. Ph.D. in Chemical Physics from UC San Diego (2026), with ML metrology and computational R&amp;D at Applied Materials.
+  <section class="hero-band">
+    <div class="container hero-grid">
+      <div class="hero-identity">
+        <p class="hero-eyebrow" data-i18n="hero.eyebrow">Experimental Physics · Optics · AI Systems</p>
+        <h1 class="hero-title" data-i18n="hero.title">Kangkai Liang</h1>
+        <p class="hero-lead" data-i18n="hero.lead">
+          Experimental physicist and systems builder behind the first single-molecule infrared
+          spectroscopy with STM (Science 2026), with earlier papers in black-hole chaos and
+          nonlinear electrodynamics. Now working across computational metrology, native Rust/CUDA
+          systems, verifiable scientific AI, and real-time optical simulations.
         </p>
-        <ul class="profile-links" aria-label="External profiles">
-          <li><a href="https://github.com/Lkkisme" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://scholar.google.com/citations?user=4I97p_oAAAAJ" target="_blank" rel="noopener">Scholar</a></li>
-          <li><a href="https://orcid.org/0000-0001-8434-6743" target="_blank" rel="noopener">ORCID</a></li>
-          <li><a class="short-link" href="https://x.com/KangkaiLiang" target="_blank" rel="noopener">X</a></li>
-          <li><a href="https://www.linkedin.com/in/kangkai-liang-5a5a9a191/" target="_blank" rel="noopener">LinkedIn</a></li>
-        </ul>
-      </section>
+      </div>
 
-      <section id="publications" class="ledger-section" aria-labelledby="pub-heading">
-        <div class="section-head">
-          <h2 id="pub-heading">Selected Publications</h2>
-          <a class="section-meta-link" href="https://scholar.google.com/citations?user=4I97p_oAAAAJ" target="_blank" rel="noopener">All papers ↗</a>
+      <figure class="optical-figure">
+        <div class="optical-viewport">
+          <img class="stage-fallback" src="assets/droplet-macro.jpg" alt="Ray-traced 3D optics of a sessile water droplet on a top-emitting PenTile OLED panel">
+          <canvas id="heroGl" aria-label="Interactive WebGL2 ray-traced sessile droplet on a top-emitting PenTile OLED panel"></canvas>
+        </div>
+        <figcaption class="optical-caption">
+          <div class="optical-toolbar">
+            <div class="toolbar-head-row">
+              <span class="optical-cap-text" title="Drag the 3D water droplet to rotate viewing angle">
+                <span class="live-dot"></span>
+                <span><strong data-i18n="optics.title">OLED water droplet</strong></span>
+                <span class="theta-readout" id="thetaReadout" title="Live viewing polar angle — drag droplet to orbit">θ 63.0°</span>
+              </span>
+              <a class="optical-ext mobile-only-ext" href="https://lkkisme.github.io/sessile-droplet-optics/" target="_blank" rel="noopener" data-i18n="optics.open_sim">Open simulator ↗</a>
+            </div>
+            <div class="optical-controls">
+              <div class="seg-group" role="group" aria-label="Viewing angle">
+                <span class="ctl-label" aria-hidden="true" data-i18n="optics.view">View</span>
+                <button class="ctl-btn" type="button" data-ang="0">0°</button>
+                <button class="ctl-btn" type="button" data-ang="38">38°</button>
+                <button class="ctl-btn active" type="button" data-ang="63">63°</button>
+                <button class="ctl-btn" type="button" data-ang="75">75°</button>
+              </div>
+              <span class="ctl-sep" aria-hidden="true"></span>
+              <div class="seg-group" role="group" aria-label="Emitter angular profile">
+                <button class="ctl-btn active" type="button" data-mode="microcavity" data-i18n="optics.microcavity">Microcavity</button>
+                <button class="ctl-btn" type="button" data-mode="lambertian" data-i18n="optics.lambertian">Lambertian</button>
+              </div>
+              <span class="ctl-sep" aria-hidden="true"></span>
+              <button id="subpixelToggle" class="ctl-chip" type="button" aria-pressed="true" title="Toggle PenTile RGB subpixel array">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <rect x="2" y="2" width="4.5" height="4.5" rx="0.8"/>
+                  <rect x="9.5" y="2" width="4.5" height="4.5" rx="0.8"/>
+                  <rect x="2" y="9.5" width="4.5" height="4.5" rx="0.8"/>
+                  <rect x="9.5" y="9.5" width="4.5" height="4.5" rx="0.8"/>
+                </svg>
+                <span data-i18n="optics.subpixels">Subpixels</span>
+              </button>
+              <span class="ctl-sep" aria-hidden="true"></span>
+              <a class="optical-ext desktop-only-ext" href="https://lkkisme.github.io/sessile-droplet-optics/" target="_blank" rel="noopener" data-i18n="optics.sim">Simulator ↗</a>
+            </div>
+          </div>
+          <p class="optics-try-prompt" data-i18n-html="optics.try">
+            <strong>Try it on your phone:</strong> place a water droplet on an OLED screen and tilt to see RGB crescents. Drag to orbit.
+          </p>
+          <div class="optical-physics-note" aria-live="polite">
+            <span id="physicsReadout">Microcavity band — angle-dependent interference &amp; PenTile RGB crescent</span>
+          </div>
+        </figcaption>
+      </figure>
+
+      <div class="hero-bottom">
+        <div class="hero-creds">
+          <div class="cred-row">
+            <span class="cred-k" data-i18n="hero.cred.doc.k">Doctorate</span>
+            <span class="cred-v"><strong data-i18n="hero.cred.doc.v">Ph.D. in Chemical Physics</strong><span class="cred-dot-mob" aria-hidden="true"> · </span><span class="inst-inline"><svg class="inst-mark is-ucsd" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path fill="var(--brand-ucsd-blue)" d="M8 0.8 5.7 4.2h1.2v4.1c-1.45-.18-2.4-.92-2.6-2.3h1.15L3.5 2.4 1.4 6h1.2c.25 2.75 1.95 4.45 4.3 4.8v2.6H4.6V15.2h6.8v-1.8H9.1v-2.6c2.35-.35 4.05-2.05 4.3-4.8h1.2L12.5 2.4 10.55 6h1.15c-.2 1.38-1.15 2.12-2.6 2.3V4.2h1.2L8 0.8Z"/><rect x="4.6" y="13.4" width="6.8" height="1.8" rx="0.4" fill="var(--brand-ucsd-gold)"/><polygon points="8,0.8 6.4,3.4 9.6,3.4" fill="var(--brand-ucsd-gold)"/></svg><span data-i18n-html="hero.cred.doc.org">UC San Diego (<span class="tnum">2026</span>)</span></span></span>
+          </div>
+          <div class="cred-row">
+            <span class="cred-k" data-i18n="hero.cred.ind.k">Industry</span>
+            <span class="cred-v"><strong data-i18n="hero.cred.ind.v">ML Metrology &amp; Computational R&amp;D</strong><span class="cred-dot-mob" aria-hidden="true"> · </span><span class="inst-inline"><svg class="inst-mark is-amat" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path fill="var(--brand-amat-1)" d="M8 1.4 1.4 13.8h3.4l3.2-6.5V1.4Z"/><path fill="var(--brand-amat-2)" d="M8 1.4v5.9l3.2 6.5h3.4L8 1.4Z"/><polygon points="5.9,11.35 10.1,11.35 9.25,9.3 6.75,9.3" fill="var(--brand-amat-1)"/></svg><span data-i18n="hero.cred.ind.org">Applied Materials</span></span></span>
+          </div>
+          <div class="cred-row">
+            <span class="cred-k" data-i18n="hero.cred.pub.k">Publications</span>
+            <span class="cred-v"><strong data-i18n-html="hero.cred.pub.v"><em class="science-red">Science</em> (<span class="tnum">2026</span>)</strong><span class="cred-dot-mob" aria-hidden="true"> · </span><span class="cred-sub-mob" data-i18n-html="hero.cred.pub.sub">13 papers · <span class="nowrap">5 ACS covers</span> · <span class="nowrap">Editors' Choice</span></span></span>
+          </div>
         </div>
 
-        <ol class="ledger">
-          <li class="row">
-            <div class="row-main">
-              <h3 class="row-title">
-                <a href="https://doi.org/10.1126/science.adz6643" target="_blank" rel="noopener">Single-Molecule Infrared Spectroscopy with Scanning Tunneling Microscopy</a>
-              </h3>
-              <p class="row-desc">
-                Coupled tunable femtosecond mid-IR pulses into a 6 K UHV STM to resolve the first single-molecule vibrational infrared spectra on Cu(100), with raw spectra and code on Dryad.
-              </p>
-              <p class="row-note">First author</p>
-            </div>
-            <div class="row-proof">
-              <div class="proof-venue"><em>Science</em> <span class="proof-year">2026</span></div>
-              <div class="proof-links">
-                <a href="https://doi.org/10.1126/science.adz6643" target="_blank" rel="noopener">DOI</a>
-                <a href="https://doi.org/10.5061/dryad.cfxpnvxmn" target="_blank" rel="noopener">Dryad</a>
-                <a href="https://today.ucsd.edu/story/molecule-solo-performance" target="_blank" rel="noopener">Press</a>
-              </div>
-            </div>
-          </li>
-
-          <li class="row">
-            <div class="row-main">
-              <h3 class="row-title">
-                <a href="https://doi.org/10.1021/acsaom.2c00169" target="_blank" rel="noopener">Ultrafast Dynamics Revealed with Time-Resolved Scanning Tunneling Microscopy</a>
-              </h3>
-              <p class="row-desc">
-                Review synthesizing electronic, terahertz, and optical pump-probe STM methods probing nonequilibrium dynamics at atomic resolution.
-              </p>
-              <p class="row-note">First author · Front Cover &amp; ACS Editors' Choice</p>
-            </div>
-            <div class="row-proof">
-              <div class="proof-venue"><em>ACS Appl. Opt. Mater.</em> <span class="proof-year">2023</span></div>
-              <div class="proof-links">
-                <a href="https://doi.org/10.1021/acsaom.2c00169" target="_blank" rel="noopener">DOI</a>
-              </div>
-            </div>
-          </li>
-
-          <li class="row">
-            <div class="row-main">
-              <h3 class="row-title">
-                <a href="https://doi.org/10.1140/epjc/s10052-020-7750-z" target="_blank" rel="noopener">Phase Structures and Transitions of <span class="nowrap">Born–Infeld</span> Black Holes in a Grand Canonical Ensemble</a>
-              </h3>
-              <p class="row-desc">
-                Mapped thermodynamic phase transitions and stability boundaries of nonlinear electrodynamics black holes across AdS and cavity boundary conditions.
-              </p>
-              <p class="row-note">First author</p>
-            </div>
-            <div class="row-proof">
-              <div class="proof-venue"><em>Eur. Phys. J. C</em> <span class="proof-year">2020</span></div>
-              <div class="proof-links">
-                <a href="https://doi.org/10.1140/epjc/s10052-020-7750-z" target="_blank" rel="noopener">DOI</a>
-                <a href="https://arxiv.org/abs/1907.00799" target="_blank" rel="noopener">arXiv</a>
-              </div>
-            </div>
-          </li>
-
-          <li class="row">
-            <div class="row-main">
-              <h3 class="row-title">
-                <a href="https://arxiv.org/abs/2607.18147" target="_blank" rel="noopener">LLMs and Agentic AI Systems for Smart Grids: A Tutorial on Architectures and Applications</a>
-              </h3>
-              <p class="row-desc">
-                Built solver-checked AC power-flow agents (PFAgent, GridDebugAgent) evaluated on IEEE 14–118-bus and 14–57-bus cases.
-              </p>
-              <p class="row-note">Accepted</p>
-            </div>
-            <div class="row-proof">
-              <div class="proof-venue"><em>Applied Energy</em> <span class="proof-year">2026</span></div>
-              <div class="proof-links">
-                <a href="https://arxiv.org/abs/2607.18147" target="_blank" rel="noopener">arXiv</a>
-                <a href="https://github.com/Lkkisme/PowerAgent_LLM" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </li>
-
-          <li class="row">
-            <div class="row-main">
-              <h3 class="row-title">
-                <a href="https://arxiv.org/abs/2609.19134" target="_blank" rel="noopener">ScienceIDE: Turning World's Scientific Codebase into Agent Learnable Environments</a>
-              </h3>
-              <p class="row-desc">
-                Built executable scientific-codebase environments and verifiers for benchmarking and training research agents.
-              </p>
-            </div>
-            <div class="row-proof">
-              <div class="proof-venue"><em>Preprint</em> <span class="proof-year">2026</span></div>
-              <div class="proof-links">
-                <a href="https://arxiv.org/abs/2609.19134" target="_blank" rel="noopener">arXiv</a>
-                <a href="https://github.com/aitofound/ScienceIDE" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <section id="systems" class="ledger-section" aria-labelledby="sys-heading">
-        <div class="section-head">
-          <h2 id="sys-heading">Systems, Code &amp; Benchmarks</h2>
-          <a class="section-meta-link" href="https://github.com/Lkkisme" target="_blank" rel="noopener">GitHub ↗</a>
+        <div class="hero-links-row">
+          <a href="https://scholar.google.com/citations?user=4I97p_oAAAAJ" target="_blank" rel="noopener"><svg class="social-ico" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" aria-hidden="true"><path d="m1 6 7-3 7 3-7 3zM4 7.5v4q4 3 8 0v-4M15 6v5"/></svg><span data-i18n="link.scholar">Scholar</span></a>
+          <a href="https://github.com/Lkkisme" target="_blank" rel="noopener"><svg class="social-ico" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M6 15v-2.5c0-.8.2-1.2.6-1.6C3.5 10.6 2 9.1 2 6.6c0-1 .4-2 1.1-2.7Q2.8 2.6 3.3 1q1.6.2 3 1.3a9 9 0 0 1 3.4 0Q11 1.2 12.7 1q.5 1.6.2 2.9A4 4 0 0 1 14 6.6c0 2.5-1.5 4-4.6 4.3.4.4.6.8.6 1.6V15M6 13c-4 1-3-2-5-2"/></svg>GitHub</a>
+          <a href="https://orcid.org/0000-0001-8434-6743" target="_blank" rel="noopener"><svg class="social-ico" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 6.5V12M5 4v1M7.5 5H9a3.25 3.25 0 0 1 0 6.5H7.5Z"/></svg>ORCID</a>
+          <a href="https://www.linkedin.com/in/kangkai-liang-5a5a9a191/" target="_blank" rel="noopener"><svg class="social-ico" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2"/><path d="M5 4v1.5M5 7v5M8 7v5M8 9a1.8 1.8 0 0 1 3.6 0v3"/></svg>LinkedIn</a>
+          <a href="https://x.com/KangkaiLiang" target="_blank" rel="noopener"><svg class="social-ico" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M2 2h3.5L14 14h-3.5ZM2 14l5-5.5M9 7.5 14 2"/></svg>X</a>
+          <button class="email-copy-btn" type="button" data-copy-email><svg class="social-ico" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="m2 4 6 4.5L14 4"/></svg><span class="email-label" data-i18n="link.email">Email</span></button>
+          <span class="sep" aria-hidden="true"></span>
+          <a class="accent-link" href="research/index.html" data-i18n="link.research_covers">Research &amp; Covers →</a>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <ol class="ledger">
-          <li class="row">
-            <div class="row-main">
-              <h3 class="row-title">
-                <a href="https://winglide.dev/" target="_blank" rel="noopener">WinGlide</a>
-              </h3>
-              <p class="row-desc">
-                Pure-Rust Windows automation server (~3.7 MiB binary) for background-first control of native apps without stealing focus.
-              </p>
-            </div>
-            <div class="row-proof">
-              <div class="proof-venue">Rust <span class="proof-year">2026</span></div>
-              <div class="proof-links">
-                <a href="https://winglide.dev/" target="_blank" rel="noopener">Site</a>
-                <a href="https://github.com/Lkkisme/winglide" target="_blank" rel="noopener">GitHub</a>
-              </div>
-            </div>
-          </li>
-
-          <li class="row">
-            <div class="row-main">
-              <h3 class="row-title">
-                <a href="https://github.com/jesdga95/basalt/pulls?q=is%3Apr+is%3Amerged+author%3ALkkisme" target="_blank" rel="noopener">Basalt — Blackwell CUDA Kernel &amp; Runtime Contributions</a>
-              </h3>
-              <p class="row-desc">
-                Five merged C++/CUDA PRs to the Basalt LLM inference engine, adding Blackwell sm_120 Tensor-Core IQ3_S kernels (up to 2.8× faster than the DP4A path) plus Windows and WSL2 runtime fixes.
-              </p>
-            </div>
-            <div class="row-proof">
-              <div class="proof-venue">C++ / CUDA <span class="proof-year">2026</span></div>
-              <div class="proof-links">
-                <a href="https://github.com/jesdga95/basalt/pulls?q=is%3Apr+is%3Amerged+author%3ALkkisme" target="_blank" rel="noopener">PRs</a>
-              </div>
-            </div>
-          </li>
-
-          <li class="row">
-            <div class="row-main">
-              <h3 class="row-title">
-                <a href="https://lkkisme.github.io/sessile-droplet-optics/" target="_blank" rel="noopener">Sessile Droplet 3D Optics on OLED</a>
-              </h3>
-              <p class="row-desc">
-                Interactive 3D ray-tracing simulation of refraction, Fresnel reflection, and subpixel distortion through a sessile water droplet on a top-emitting OLED array.
-              </p>
-            </div>
-            <div class="row-proof">
-              <div class="proof-venue">Optics / Web <span class="proof-year">2026</span></div>
-              <div class="proof-links">
-                <a href="https://lkkisme.github.io/sessile-droplet-optics/" target="_blank" rel="noopener">Live</a>
-                <a href="https://github.com/Lkkisme/sessile-droplet-optics" target="_blank" rel="noopener">GitHub</a>
-              </div>
-            </div>
-          </li>
-
-          <li class="row">
-            <div class="row-main">
-              <h3 class="row-title">
-                <a href="https://ale-physics.org/" target="_blank" rel="noopener">ALE Physics &amp; OpenRSI-Physics Benchmarks</a>
-              </h3>
-              <p class="row-desc">
-                Frontier physics problems and verification harnesses for evaluating AI solvers. Coordinator at ALE Physics and Expert Reviewer at OpenRSI-Physics.
-              </p>
-            </div>
-            <div class="row-proof">
-              <div class="proof-venue">Evaluations <span class="proof-year">2026</span></div>
-              <div class="proof-links">
-                <a href="https://ale-physics.org/" target="_blank" rel="noopener">ALE</a>
-                <a href="https://openrsi.foundation/openrsi-physics" target="_blank" rel="noopener">OpenRSI</a>
-              </div>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <section id="background" class="ledger-section" aria-labelledby="bg-heading">
-        <div class="section-head">
-          <h2 id="bg-heading">Background</h2>
+  <main class="container">
+    <section class="section-block" id="work">
+      <div class="section-head">
+        <div class="section-head-left">
+          <h2 data-i18n="work.h2">Selected Work</h2>
+          <span class="section-sub" data-i18n="work.sub">Single-molecule infrared physics, certified benchmarks, chaotic dynamics, and native Rust/CUDA systems</span>
         </div>
+        <a class="text-link" href="research/index.html" data-i18n="work.all_pubs">All 13 publications →</a>
+      </div>
 
-        <ol class="timeline">
-          <li class="trow">
-            <span class="trow-date">2026</span>
-            <div class="trow-body">
-              <div class="trow-head"><strong>Applied Materials</strong> · ML Metrology &amp; Computational R&amp;D</div>
-              <p class="trow-desc">
-                Built subpixel optical, SEM, and confocal metrology software, adaptive panel-scanning workflows (cutting a two-month scan campaign to four days), defect localization across 72,000+ wafer images exporting KLARF 1.2, and inverse laser dose-map solvers.
-              </p>
+      <!-- 1. Flagship Feature Spread (Science 2026) -->
+      <article class="flagship-spread">
+        <div class="flagship-media" data-lightbox data-lb-src="assets/science-irstm-2026.jpg"
+             data-lb-title="Single-Molecule Infrared Spectroscopy with STM (Research Illustration)"
+             data-lb-title-zh="扫描隧道显微镜单分子红外光谱（研究概念配图）"
+             data-lb-caption="Science 391, 807–811 (2026) · Tunable fs mid-IR pulses coupled into a cryogenic UHV tunneling nanocavity on Cu(100)."
+             data-lb-caption-zh="Science 391, 807–811 (2026) · 将波长可调飞秒中红外脉冲耦合进 Cu(100) 表面低温超高真空隧道纳米腔。"
+             data-lb-href="https://doi.org/10.1126/science.adz6643" data-lb-link="Read paper (DOI) ↗" data-lb-link-zh="阅读论文 (DOI) ↗">
+          <img src="assets/science-irstm-2026.jpg" alt="Single-Molecule Infrared Spectroscopy with Scanning Tunneling Microscopy research illustration">
+        </div>
+        <div class="flagship-copy">
+          <span class="kicker-line" data-i18n-html="work.sci.kicker"><span class="plate-idx">01</span> · <span class="no-upper">IRiSTM</span> · <span class="science-red no-upper">Science</span> 391, 807–811 (2026)</span>
+          <h3 data-i18n="work.sci.h3">Single-Molecule Infrared Spectroscopy with Scanning Tunneling Microscopy</h3>
+          <p class="lead-punch" data-i18n="work.sci.punch">
+            First single-molecule infrared vibrational spectra in STM, read out through vibrationally driven motion in the tunnel junction.
+          </p>
+          <p class="body-prose" data-i18n="work.sci.prose">
+            Built an ultra-high-vacuum infrared STM platform at UC San Diego, coupling tunable
+            femtosecond mid-infrared pulses into the tunnel junction to record vibrational action
+            spectra from an individual molecule on Cu(100).
+          </p>
+          <div class="spec-strip">
+            <div class="spec-cell">
+              <span data-i18n="work.sci.pub.k">Journal</span>
+              <strong><em class="science-red">Science</em> 391</strong>
             </div>
-          </li>
-
-          <li class="trow">
-            <span class="trow-date">2021–2026</span>
-            <div class="trow-body">
-              <div class="trow-head"><strong>UC San Diego</strong> · Ph.D., Chemical Physics</div>
-              <p class="trow-desc">
-                Founding member of Prof. Shaowei Li's lab. Built the cryogenic UHV STM and femtosecond mid-IR spectroscopy platform from an empty room, achieving the first single-molecule infrared spectra in STM.
-              </p>
+            <div class="spec-cell">
+              <span data-i18n="work.sci.regime.k">Method</span>
+              <strong data-i18n="work.sci.regime.v">fs mid-IR · UHV STM</strong>
             </div>
-          </li>
-
-          <li class="trow">
-            <span class="trow-date">2019–2020</span>
-            <div class="trow-body">
-              <div class="trow-head"><strong>UC Berkeley</strong> · Visiting Researcher</div>
-              <p class="trow-desc">
-                Developed gold-tape exfoliation (&gt;99% monolayer yield) and optical metrology for 2D TMD moiré heterostructures in Prof. Feng Wang's group.
-              </p>
+            <div class="spec-cell">
+              <span data-i18n="work.sci.sub.k">Press</span>
+              <strong data-i18n="work.sci.sub.v">10 media outlets</strong>
             </div>
-          </li>
+          </div>
+          <div class="plate-links">
+            <a href="https://doi.org/10.1126/science.adz6643" target="_blank" rel="noopener" data-i18n="work.sci.doi">DOI ↗</a>
+            <a href="https://doi.org/10.5061/dryad.cfxpnvxmn" target="_blank" rel="noopener" data-i18n="work.sci.dryad">Dryad Open Data ↗</a>
+            <a href="https://today.ucsd.edu/story/molecule-solo-performance" target="_blank" rel="noopener" data-i18n="work.sci.ucsd">UCSD Today ↗</a>
+            <a href="https://github.com/harbor-framework/terminal-bench-science/pull/887" target="_blank" rel="noopener" data-i18n="work.sci.tbs">TBS Benchmark #887 ↗</a>
+            <a href="research/index.html#science-press" data-i18n="work.sci.press_all">All 10 press →</a>
+          </div>
+        </div>
+      </article>
 
-          <li class="trow">
-            <span class="trow-date">2016–2020</span>
-            <div class="trow-body">
-              <div class="trow-head"><strong>Sichuan University</strong> · B.S., Physics</div>
-              <p class="trow-desc">
-                Theoretical physics research in black-hole thermodynamics and nonlinear dynamics.
-              </p>
+      <!-- 2. Paired Spread A: ALE-CHEM Verifier || Live Theoretical Physics & 3-Body RK4 Canvas -->
+      <div class="pair-spread">
+        <article class="work-card">
+          <div class="work-frame" data-lightbox data-lb-src="assets/ale-chem-light.png" data-lb-dark-src="assets/ale-chem-dark.png"
+               data-lb-title="Certified Two-Sided Energy Bounds (ALE-CHEM)"
+               data-lb-title-zh="强关联活性空间的可证双边能量界 (ALE-CHEM)"
+               data-lb-caption="Variational upper bound + dual lower-bound SOS certificate verified offline by an outward-rounded Rust verifier."
+               data-lb-caption-zh="显式变分上界 + 对偶平方和下界证书，由离线向外舍入纯 Rust 验证器零歧义核算。"
+               data-lb-href="https://ale-chemistry.org/problems/ale-chem-exact-bracket/index.html" data-lb-link="Open benchmark ↗" data-lb-link-zh="查看基准 ↗">
+            <img class="img-light" src="assets/ale-chem-light.png" alt="ALE-CHEM-EXACT-BRACKET variational upper bound and dual lower bound diagram">
+            <img class="img-dark" src="assets/ale-chem-dark.png" alt="ALE-CHEM-EXACT-BRACKET variational upper bound and dual lower bound diagram">
+          </div>
+          <span class="kicker-line" data-i18n-html="work.ale.kicker"><span class="plate-idx">02</span> · ALE-CHEM · Certified Energy Bounds (2026)</span>
+          <h3 data-i18n="work.ale.h3">Certified Two-Sided Energy Bounds for Strongly Correlated Active Spaces</h3>
+          <p class="lead-punch" data-i18n="work.ale.punch">
+            Grading frontier scientific agents on certified energy bounds with zero hidden answer keys.
+          </p>
+          <p class="body-prose" data-i18n="work.ale.prose">
+            Self-verifying benchmark across 16–30 orbital active spaces: agents submit an explicit
+            variational upper bound and a dual lower-bound certificate, audited offline by an
+            outward-rounded Rust interval verifier toward bracket width ≤ 1.6 mHa.
+          </p>
+          <div class="plate-links">
+            <a href="https://ale-chemistry.org/problems/ale-chem-exact-bracket/index.html" target="_blank" rel="noopener" data-i18n="work.ale.bench">Benchmark ↗</a>
+            <a href="https://ale-chemistry.org/blog/2026/ale-chem-exact-bracket/index.html" target="_blank" rel="noopener" data-i18n="work.ale.essay">Essay ↗</a>
+            <a href="https://ale-physics.org/" target="_blank" rel="noopener" data-i18n="work.ale.org">ALE Physics ↗</a>
+          </div>
+        </article>
+
+        <article class="work-card" id="orbits">
+          <div class="work-frame orbit-frame">
+            <div class="orbit-stage-wrap">
+              <div class="orbit-hud" aria-hidden="true">
+                <span class="orbit-hud-tag" id="orbitTag">RK4 · Figure-8 (T = 6.33)</span>
+                <span class="orbit-hud-hint" id="orbitHint">Click to perturb</span>
+              </div>
+              <canvas id="orbitCanvas" class="orbit-canvas" title="Click anywhere inside to perturb initial velocity" aria-label="Interactive real-time RK4 simulation of classical three-body periodic orbits and black-hole chaotic trajectories"></canvas>
             </div>
-          </li>
-        </ol>
-      </section>
-    </main>
+            <div class="orbit-overlay-bar">
+              <div class="seg-group" id="orbitSeg" role="group" aria-label="Dynamical system">
+                <button class="ctl-btn active" type="button" data-orbit="figure8" data-i18n="orbit.fig8">Figure-8</button>
+                <button class="ctl-btn" type="button" data-orbit="moth" data-i18n="orbit.moth">Moth I</button>
+                <button class="ctl-btn" type="button" data-orbit="blackhole" data-i18n="orbit.bh">Black Hole</button>
+              </div>
+              <button id="orbitReset" class="orbit-reset-btn" type="button" data-i18n="orbit.reset">Reset</button>
+            </div>
+          </div>
+          <span class="kicker-line" data-i18n-html="work.th.kicker"><span class="plate-idx">03</span> · Theoretical Physics · Nonlinear Dynamics (2020–2021)</span>
+          <h3 data-i18n="work.th.h3">Black-Hole Chaos, Nonlinear Electrodynamics &amp; Three-Body Orbits</h3>
+          <p class="lead-punch" data-i18n="work.th.punch">
+            Compare how classical three-body periodic orbits and relativistic trajectories near a black hole respond to a small velocity kick.
+          </p>
+          <p class="body-prose" data-i18n="work.th.prose">
+            Live RK4 integration of classic published three-body periodic orbits (Figure-8 and Moth I)
+            alongside perturbed near-horizon trajectories—grounded in three theoretical physics papers
+            on Melnikov chaos, Rindler motion, and Born–Infeld phase transitions.
+          </p>
+          <div class="plate-links">
+            <a href="https://doi.org/10.1140/epjc/s10052-020-8335-6" target="_blank" rel="noopener">EPJC Chaos (2020) ↗</a>
+            <a href="https://doi.org/10.1088/1674-1137/abcf20" target="_blank" rel="noopener">Chin. Phys. C (2021) ↗</a>
+            <a href="https://doi.org/10.1140/epjc/s10052-020-7750-z" target="_blank" rel="noopener">Born–Infeld (2020) ↗</a>
+          </div>
+        </article>
+      </div>
 
-    <footer class="site-footer">
-      <span>Kangkai Liang · San Diego, CA</span>
-      <span class="footer-meta">Updated Dec 2026</span>
-    </footer>
-  </div>
+      <!-- 3. Paired Spread B: Blackwell CUDA Regime Chart || Bilingual-Native WinGlide Schematic -->
+      <div class="pair-spread">
+        <article class="work-card">
+          <div class="work-frame chart-frame" aria-label="Blackwell sm_120 IQ3_S Tensor-Core speedup across batch sizes T=1 to T=224">
+            <div class="regime-head">
+              <span class="regime-title" data-i18n="regime.title">Blackwell sm_120 · IQ3_S Tensor-Core vs DP4A</span>
+              <span class="regime-peak">0.63× → 2.82×</span>
+            </div>
+            <svg class="regime-svg" viewBox="10 4 504 228" role="img" aria-label="Measured speedup ranges across token batch sizes T=1, T=128, and peak T=224">
+              <!-- Subtle grid & 1.0x crossover reference line -->
+              <line x1="62" y1="28" x2="506" y2="28" stroke="var(--rule-hairline)" stroke-width="1"/>
+              <line x1="62" y1="82" x2="506" y2="82" stroke="var(--rule-hairline)" stroke-width="1"/>
+              <line x1="62" y1="136" x2="506" y2="136" stroke="var(--accent)" stroke-opacity="0.60" stroke-width="1.3" stroke-dasharray="4 4"/>
+              <line x1="62" y1="180" x2="506" y2="180" stroke="var(--rule-local)" stroke-width="1.2"/>
 
+              <!-- Y-axis ticks (phone-legible >=16 units -> >=9.5 CSS px at 305px mobile width) -->
+              <text x="54" y="34" text-anchor="end" font-family="IBM Plex Mono, Inter, sans-serif" font-size="16" fill="var(--ink-3)">3.0×</text>
+              <text x="54" y="88" text-anchor="end" font-family="IBM Plex Mono, Inter, sans-serif" font-size="16" fill="var(--ink-3)">2.0×</text>
+              <text x="54" y="142" text-anchor="end" font-family="IBM Plex Mono, Inter, sans-serif" font-size="16" font-weight="600" fill="var(--accent)">1.0×</text>
+              <text x="54" y="186" text-anchor="end" font-family="IBM Plex Mono, Inter, sans-serif" font-size="16" fill="var(--ink-3)">0.2×</text>
+
+              <!-- 1.0x reference label cleanly tucked in open space -->
+              <text x="292" y="161" text-anchor="middle" font-family="IBM Plex Mono, PingFang SC, Microsoft YaHei UI, sans-serif" font-size="15.5" fill="var(--accent)" data-i18n="regime.baseline">1.0× DP4A baseline</text>
+
+              <!-- T=1 (all GEMV shapes): 0.63x..1.12x -->
+              <rect x="118" y="129.5" width="36" height="26.5" rx="5" fill="var(--ink-3)" fill-opacity="0.24" stroke="var(--ink-3)" stroke-width="1.3"/>
+              <line x1="126" y1="129.5" x2="146" y2="129.5" stroke="var(--ink-2)" stroke-width="2" stroke-linecap="round"/>
+              <line x1="126" y1="156" x2="146" y2="156" stroke="var(--ink-3)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="136" cy="156" r="3.4" fill="var(--ink-3)"/>
+              <circle cx="136" cy="129.5" r="3.4" fill="var(--ink-2)"/>
+              <text x="136" y="113" text-anchor="middle" font-family="IBM Plex Mono, Inter, sans-serif" font-size="16.5" font-weight="600" fill="var(--ink-2)">0.63–1.12×</text>
+
+              <!-- T=128 (9 shapes): 1.22x..2.77x -->
+              <rect x="274" y="40.4" width="36" height="83.7" rx="5" fill="var(--accent)" fill-opacity="0.22" stroke="var(--accent)" stroke-width="1.4"/>
+              <circle cx="292" cy="124.1" r="3.6" fill="var(--accent)"/>
+              <circle cx="292" cy="40.4" r="4.4" fill="var(--accent)"/>
+              <text x="292" y="24" text-anchor="middle" font-family="IBM Plex Mono, Inter, sans-serif" font-size="16.5" font-weight="600" fill="var(--ink)">1.22–2.77×</text>
+
+              <!-- T=224 single-shape cold peak (qkv 2560x10240): 2.82x -->
+              <line x1="444" y1="136" x2="444" y2="42" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.8" stroke-dasharray="3 3"/>
+              <circle cx="444" cy="37.7" r="9" fill="var(--accent)" fill-opacity="0.18"/>
+              <circle cx="444" cy="37.7" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.6"/>
+              <text x="444" y="22" text-anchor="middle" font-family="IBM Plex Mono, Inter, sans-serif" font-size="16.5" font-weight="600" fill="var(--accent)">2.82× qkv</text>
+
+              <!-- X-axis ticks + explicit T definition -->
+              <text x="136" y="203" text-anchor="middle" font-family="IBM Plex Mono, Inter, sans-serif" font-size="16" fill="var(--ink-2)">T = 1</text>
+              <text x="292" y="203" text-anchor="middle" font-family="IBM Plex Mono, Inter, sans-serif" font-size="16" fill="var(--ink-2)">T = 128</text>
+              <text x="444" y="203" text-anchor="middle" font-family="IBM Plex Mono, Inter, sans-serif" font-size="16" fill="var(--ink-2)">T = 224</text>
+              <text x="292" y="225" text-anchor="middle" font-family="IBM Plex Mono, PingFang SC, Microsoft YaHei UI, sans-serif" font-size="15.5" fill="var(--ink-3)" data-i18n="regime.xaxis">Batch size T · 9 IQ3_S shapes &amp; T=224 peak</text>
+            </svg>
+            <div class="regime-foot">
+              <span data-i18n="regime.foot">RTX 5090 Laptop · 9 IQ3_S shapes · 40-shape fp64 suite</span>
+              <span>Basalt PR #1570</span>
+            </div>
+          </div>
+          <span class="kicker-line" data-i18n-html="work.cu.kicker"><span class="plate-idx">04</span> · Basalt · Blackwell sm_120 CUDA (2026)</span>
+          <h3 data-i18n="work.cu.h3">Tensor-Core IQ3_S Kernels for NVIDIA Blackwell GPUs</h3>
+          <p class="lead-punch" data-i18n="work.cu.punch">
+            3-bit dequantization and Tensor-Core GEMM across the memory-to-compute roofline, shipped upstream with Windows and WSL2 stability fixes.
+          </p>
+          <p class="body-prose" data-i18n="work.cu.prose">
+            Built with a 128B-aligned 2&nbsp;KiB shared-memory codebook plus split qproj kernels,
+            DllMain teardown deadlock fixes, and NVML telemetry fallbacks—credited three times in
+            the official Basalt v0.7.3 release notes.
+          </p>
+          <div class="plate-links">
+            <a href="https://github.com/jesdga95/basalt/pulls?q=is%3Apr+is%3Amerged+author%3ALkkisme" target="_blank" rel="noopener" data-i18n="work.cu.prs">5 Merged PRs ↗</a>
+            <a href="https://github.com/jesdga95/basalt/pull/1570" target="_blank" rel="noopener">PR #1570 ↗</a>
+            <a href="systems/index.html" data-i18n="work.cu.more">Systems &amp; benchmarks →</a>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-frame inset-media" data-lightbox data-lb-src="assets/winglide-hero.jpg" data-lb-dark-src="assets/winglide-hero-dark.png"
+               data-lb-title="WinGlide — Native Background Windows Automation"
+               data-lb-title-zh="WinGlide — 原生后台 Windows 自动化服务"
+               data-lb-caption="Single-binary ~3.7 MiB pure-Rust MCP server driving native Windows applications without hijacking your mouse."
+               data-lb-caption-zh="单文件约 3.7 MiB 纯 Rust Windows MCP 服务，后台操控原生桌面应用，不抢占前台鼠标。"
+               data-lb-href="https://winglide.dev/" data-lb-link="Open winglide.dev ↗" data-lb-link-zh="访问 winglide.dev ↗">
+            <img class="img-light" src="assets/winglide-hero.jpg" alt="WinGlide native background Windows automation showcase in light theme">
+            <img class="img-dark" src="assets/winglide-hero-dark.png" alt="WinGlide native background Windows automation showcase in dark theme">
+          </div>
+          <span class="kicker-line" data-i18n-html="work.wg.kicker"><span class="plate-idx">05</span> · WinGlide · Pure-Rust Win32 Automation (2026)</span>
+          <h3 data-i18n="work.wg.h3">WinGlide — Native Background Windows Automation Server</h3>
+          <p class="lead-punch" data-i18n="work.wg.punch">
+            Direct Win32 and UI Automation control for desktop agents without hijacking your mouse.
+          </p>
+          <p class="body-prose" data-i18n="work.wg.prose">
+            A standalone ~3.7 MiB pure-Rust MCP server combining background-first window perception,
+            Win32/UIA input delivery, and structured accessibility snapshots across native Windows
+            applications with zero Python or Electron runtime overhead.
+          </p>
+          <div class="plate-links">
+            <a href="https://winglide.dev/" target="_blank" rel="noopener">winglide.dev ↗</a>
+            <a href="https://github.com/Lkkisme/winglide" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="systems/index.html" data-i18n="work.wg.more">All systems →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Layer 3: Cool Recessed Gallery Plinth for 5 ACS Journal Front Covers (Newest -> Oldest) -->
+  <section class="band-plinth" id="covers">
+    <div class="container section-block">
+      <div class="section-head">
+        <div class="section-head-left">
+          <h2 data-i18n="covers.h2">Journal Front Covers</h2>
+          <span class="section-sub" data-i18n="covers.sub">Five ACS front covers across molecular junctions, moiré materials, ultrafast optics, and catalytic STM</span>
+        </div>
+        <a class="text-link" href="research/index.html" data-i18n="covers.all">All publications →</a>
+      </div>
+
+      <div class="covers-grid">
+        <a class="cover-item" href="https://doi.org/10.1021/jacs.5c23182" target="_blank" rel="noopener"
+           data-lightbox data-lb-src="assets/cover-jacs-2026.jpg"
+           data-lb-title="J. Am. Chem. Soc. · Front Cover (2026)" data-lb-title-zh="J. Am. Chem. Soc. · 期刊正封面 (2026)"
+           data-lb-caption="Intermolecular coupling in molecular switches" data-lb-caption-zh="分子开关中的分子间耦合调控"
+           data-lb-href="https://doi.org/10.1021/jacs.5c23182" data-lb-link="Open DOI ↗" data-lb-link-zh="打开 DOI ↗">
+          <div class="cover-frame">
+            <img src="assets/cover-jacs-2026.jpg" alt="Journal of the American Chemical Society Front Cover 2026">
+          </div>
+          <span class="cover-journal">J. Am. Chem. Soc.</span>
+          <span class="cover-bib" data-i18n-html="cover.jacs.bib"><span class="nowrap">2026 · Vol. 148, No.&nbsp;23</span><span class="cover-dot"> · </span><span class="cover-role">Co-author</span></span>
+          <span class="cover-topic" data-i18n="cover.jacs.topic">Intermolecular coupling in molecular switches</span>
+        </a>
+
+        <a class="cover-item" href="https://doi.org/10.1021/acs.jpca.4c06418" target="_blank" rel="noopener"
+           data-lightbox data-lb-src="assets/cover-jpca-2025.jpg"
+           data-lb-title="J. Phys. Chem. A · Front Cover (2025)" data-lb-title-zh="J. Phys. Chem. A · 期刊正封面 (2025)"
+           data-lb-caption="Coulomb transport in single-helicene junctions" data-lb-caption-zh="单杂螺烯分子结中的库仑输运"
+           data-lb-href="https://doi.org/10.1021/acs.jpca.4c06418" data-lb-link="Open DOI ↗" data-lb-link-zh="打开 DOI ↗">
+          <div class="cover-frame">
+            <img src="assets/cover-jpca-2025.jpg" alt="Journal of Physical Chemistry A Front Cover 2025">
+          </div>
+          <span class="cover-journal">J. Phys. Chem. A</span>
+          <span class="cover-bib" data-i18n-html="cover.jpca.bib"><span class="nowrap">2025 · Vol. 129, No.&nbsp;7</span><span class="cover-dot"> · </span><span class="cover-role">Co-author</span></span>
+          <span class="cover-topic" data-i18n="cover.jpca.topic">Coulomb transport in single-helicene junctions</span>
+        </a>
+
+        <a class="cover-item" href="https://doi.org/10.1021/acsaelm.3c01328" target="_blank" rel="noopener"
+           data-lightbox data-lb-src="assets/cover-acsaelm-2024.jpg"
+           data-lb-title="ACS Appl. Electron. Mater. · Front Cover (2024)" data-lb-title-zh="ACS Appl. Electron. Mater. · 期刊正封面 (2024)"
+           data-lb-caption="Moiré quantum states in 2D TMDs via STM" data-lb-caption-zh="二维过渡金属硫族化物莫尔量子态的 STM 可视化"
+           data-lb-href="https://doi.org/10.1021/acsaelm.3c01328" data-lb-link="Open DOI ↗" data-lb-link-zh="打开 DOI ↗">
+          <div class="cover-frame">
+            <img src="assets/cover-acsaelm-2024.jpg" alt="ACS Applied Electronic Materials Front Cover 2024">
+          </div>
+          <span class="cover-journal">ACS Appl. Electron. Mater.</span>
+          <span class="cover-bib" data-i18n-html="cover.aem.bib"><span class="nowrap">2024 · Vol. 6, No.&nbsp;3</span><span class="cover-dot"> · </span><span class="cover-role">Co-first author</span></span>
+          <span class="cover-topic" data-i18n="cover.aem.topic">Moiré quantum states in 2D TMDs via STM</span>
+        </a>
+
+        <a class="cover-item" href="https://doi.org/10.1021/acsaom.2c00169" target="_blank" rel="noopener"
+           data-lightbox data-lb-src="assets/cover-acsaom-2023.jpg"
+           data-lb-title="ACS Appl. Opt. Mater. · Front Cover (2023)" data-lb-title-zh="ACS Appl. Opt. Mater. · 期刊正封面 (2023)"
+           data-lb-caption="Ultrafast dynamics revealed with time-resolved STM" data-lb-caption-zh="时间分辨扫描隧道显微镜揭示的超快动力学"
+           data-lb-href="https://doi.org/10.1021/acsaom.2c00169" data-lb-link="Open DOI ↗" data-lb-link-zh="打开 DOI ↗">
+          <div class="cover-frame">
+            <img src="assets/cover-acsaom-2023.jpg" alt="ACS Applied Optical Materials Front Cover 2023">
+          </div>
+          <span class="cover-journal">ACS Appl. Opt. Mater.</span>
+          <span class="cover-bib" data-i18n-html="cover.aom.bib"><span class="nowrap">2023 · Vol. 1, No.&nbsp;5</span><span class="cover-dot"> · </span><span class="cover-role">First author</span></span>
+          <span class="cover-topic" data-i18n="cover.aom.topic">Editors' Choice · Time-resolved STM review</span>
+        </a>
+
+        <a class="cover-item" href="https://doi.org/10.1021/jacs.2c00005" target="_blank" rel="noopener"
+           data-lightbox data-lb-src="assets/cover-jacs-2022.jpg"
+           data-lb-title="J. Am. Chem. Soc. · Front Cover Artwork (2022)" data-lb-title-zh="J. Am. Chem. Soc. · 期刊正封面绘制 (2022)"
+           data-lb-caption="Cover artwork by Kangkai Liang for Li et al. — Confinement-induced catalytic dissociation of H₂ in an STM junction."
+           data-lb-caption-zh="梁康楷受邀绘制封面（Li et al.）— 扫描隧道显微镜纳米限域诱导氢气分子催化解离。"
+           data-lb-href="https://doi.org/10.1021/jacs.2c00005" data-lb-link="Open DOI ↗" data-lb-link-zh="打开 DOI ↗">
+          <div class="cover-frame">
+            <img src="assets/cover-jacs-2022.jpg" alt="Journal of the American Chemical Society Front Cover 2022 artwork by Kangkai Liang">
+          </div>
+          <span class="cover-journal">J. Am. Chem. Soc.</span>
+          <span class="cover-bib" data-i18n-html="cover.jacs22.bib"><span class="nowrap">2022 · Vol. 144, No.&nbsp;22</span><span class="cover-dot"> · </span><span class="cover-role">Cover artwork</span></span>
+          <span class="cover-topic" data-i18n="cover.jacs22.topic">Confinement-induced H₂ dissociation in STM</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Kangkai Liang</span>
+      <div class="footer-nav">
+        <a href="index.html" aria-current="page" data-i18n="nav.overview">Overview</a>
+        <a href="research/index.html" data-i18n="nav.research">Research</a>
+        <a href="systems/index.html" data-i18n="nav.systems">Systems</a>
+        <a href="about/index.html" data-i18n="nav.about">About</a>
+        <span class="footer-sep" aria-hidden="true"></span>
+        <button class="email-copy-btn" type="button" data-copy-email><span class="email-label" data-i18n="link.email">Email</span></button>
+        <a href="https://github.com/Lkkisme" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://scholar.google.com/citations?user=4I97p_oAAAAJ" target="_blank" rel="noopener" data-i18n="footer.scholar">Scholar ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="optics_sim.js"></script>
+  <script src="embed_optics.js"></script>
+  <script src="physics_orbits.js"></script>
+  <script src="i18n.js"></script>
+  <script src="motion.js"></script>
   <script>
-    (function () {
-      var btn = document.getElementById('theme-toggle');
-      if (!btn) return;
-      var root = document.documentElement;
-      var mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-      function isDark() {
-        if (root.dataset.theme === 'dark') return true;
-        if (root.dataset.theme === 'light') return false;
-        return !!(mql && mql.matches);
+    const isDarkTheme = () => document.documentElement.getAttribute("data-theme") === "dark";
+    const isZhLang = () => document.documentElement.getAttribute("data-lang") === "zh";
+    let currentMode = "microcavity";
+    let currentSubpixels = true;
+    let currentDeg = 63;
+    const thetaReadout = document.getElementById("thetaReadout");
+    const physicsReadout = document.getElementById("physicsReadout");
+    function updatePhysicsNote(deg) {
+      const shownDeg = deg < 0.7 ? 0 : deg;
+      thetaReadout.textContent = "θ " + shownDeg.toFixed(1) + "°";
+      const zh = isZhLang();
+      let note = zh
+        ? "掠射角 — 强菲涅耳表面反射与斯涅尔窗截止"
+        : "Grazing angle — strong Fresnel surface reflection & Snell window cutoff";
+      if (deg < 16) {
+        note = currentSubpixels
+          ? (zh ? "正入射 — PenTile RGB 子像素阵列直接放大成像" : "Normal incidence — direct PenTile RGB subpixel magnification")
+          : (zh ? "正入射 — 水滴透镜顶视无遮挡透射" : "Normal incidence — unobstructed top-down water lens transmission");
+      } else if (deg < 50) {
+        note = zh
+          ? "斜折射 — 红绿蓝三通道色散产生横向分离"
+          : "Oblique refraction — dispersive red-green-blue lateral separation";
+      } else if (deg < 70) {
+        note = currentMode === "lambertian"
+          ? (zh ? "朗伯参考 — 无微腔角漂移的均匀发光对照" : "Lambertian reference — uniform emission without microcavity angular shift")
+          : (currentSubpixels
+              ? (zh ? "微腔强色散区 — 随视角变化的微腔干涉与 PenTile RGB 月牙" : "Microcavity band — angle-dependent interference & PenTile RGB crescent")
+              : (zh ? "微腔强色散区 — 随视角变化的微腔干涉（已关闭子像素阵列）" : "Microcavity band — angle-dependent microcavity interference (subpixels off)"));
       }
-      function syncLabel() {
-        var dark = isDark();
-        btn.textContent = dark ? 'Light' : 'Dark';
-        btn.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
-      }
-      syncLabel();
-      if (mql && typeof mql.addEventListener === 'function') {
-        mql.addEventListener('change', function () {
-          if (!root.dataset.theme) syncLabel();
-        });
-      }
-      btn.addEventListener('click', function () {
-        var next = isDark() ? 'light' : 'dark';
-        root.dataset.theme = next;
-        try { localStorage.setItem('theme', next); } catch (e) {}
-        syncLabel();
+      if (physicsReadout.textContent !== note) physicsReadout.textContent = note;
+    }
+    function syncAngleButtons(deg) {
+      document.querySelectorAll("[data-ang]").forEach((b) => {
+        const matched = Math.abs(Number(b.dataset.ang) - deg) < 1.5;
+        b.classList.toggle("active", matched);
+        b.setAttribute("aria-pressed", String(matched));
       });
-    })();
+    }
+    window.addEventListener("kangkai-lang-change", () => updatePhysicsNote(currentDeg));
+    const heroStage = mountDropletStage(document.getElementById("heroGl"), {
+      homeDist: 14.0,
+      homeTarget: [0, 0, 0.44],
+      initThetaDeg: 63,
+      initPhiDeg: -56,
+      darkMode: isDarkTheme(),
+      ambientStrength: isDarkTheme() ? 0.32 : 1.12,
+      exposureScale: isDarkTheme() ? 0.86 : 1.0,
+      onAngleChange: (deg) => {
+        currentDeg = deg;
+        syncAngleButtons(deg);
+        updatePhysicsNote(deg);
+      }
+    });
+    if (heroStage) {
+      syncAngleButtons(currentDeg);
+      window.addEventListener("kangkai-theme-change", (e) => {
+        heroStage.setThemeLighting(Boolean(e.detail && e.detail.dark));
+      });
+      document.querySelectorAll("[data-ang]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = Number(btn.dataset.ang);
+          syncAngleButtons(target);
+          heroStage.setAngleDeg(target);
+        });
+      });
+      document.querySelectorAll("[data-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-mode]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentMode = btn.dataset.mode;
+          heroStage.setMode(currentMode);
+          updatePhysicsNote(currentDeg);
+        });
+      });
+      const subBtn = document.getElementById("subpixelToggle");
+      subBtn.addEventListener("click", () => {
+        const next = subBtn.getAttribute("aria-pressed") !== "true";
+        subBtn.setAttribute("aria-pressed", String(next));
+        currentSubpixels = next;
+        heroStage.toggleSubpixels(next);
+        updatePhysicsNote(currentDeg);
+      });
+    } else {
+      const liveDot = document.querySelector(".live-dot");
+      if (liveDot) liveDot.style.display = "none";
+      const ctlWrap = document.querySelector(".optical-controls");
+      if (ctlWrap) ctlWrap.style.display = "none";
+      const tryPrompt = document.querySelector(".optics-try-prompt");
+      if (tryPrompt) tryPrompt.style.display = "none";
+      if (thetaReadout) thetaReadout.style.display = "none";
+    }
+
+    // Mount live RK4 Three-Body & Black-Hole Chaos stage
+    const orbitStage = mountOrbitStage(document.getElementById("orbitCanvas"), {
+      initialMode: "figure8",
+      tagEl: document.getElementById("orbitTag"),
+      hintEl: document.getElementById("orbitHint")
+    });
+    if (orbitStage) {
+      document.querySelectorAll("[data-orbit]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-orbit]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          orbitStage.setMode(btn.dataset.orbit);
+        });
+      });
+      document.getElementById("orbitReset").addEventListener("click", () => orbitStage.reset());
+    }
   </script>
 </body>
 </html>

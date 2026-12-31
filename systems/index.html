@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en" data-page="systems">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Systems, Benchmarks &amp; Metrology — Kangkai Liang</title>
+  <meta name="description" content="Blackwell CUDA kernels, pure-Rust desktop automation and GPU relay tools (WinGlide, ColabGlide), infrared STM instrumentation, verifiable scientific AI benchmarks, and semiconductor metrology engineering by Kangkai Liang.">
+  <link rel="canonical" href="https://lkkisme.github.io/systems/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Systems, Benchmarks &amp; Metrology — Kangkai Liang">
+  <meta property="og:description" content="Blackwell CUDA kernels, WinGlide and ColabGlide pure-Rust tools, IRiSTM instrumentation, verifiable scientific AI benchmarks, and semiconductor metrology systems.">
+  <meta property="og:url" content="https://lkkisme.github.io/systems/">
+  <meta property="og:image" content="https://lkkisme.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lkkisme.github.io/assets/og-card.png">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" data-i18n="brand">Kangkai Liang</a>
+      <div class="nav-group">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav.overview">Overview</a>
+          <a href="../research/index.html" data-i18n="nav.research">Research</a>
+          <a href="index.html" aria-current="page" data-i18n="nav.systems">Systems</a>
+          <a href="../about/index.html" data-i18n="nav.about">About</a>
+        </nav>
+        <div class="nav-actions">
+          <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">中文</button>
+          <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch color theme"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-intro">
+    <div class="container">
+      <h1 data-i18n="sys.h1">Systems, Benchmarks &amp; Metrology</h1>
+      <p data-i18n="sys.intro">
+        Hardware, low-level software, and scientific AI harnesses built around physical models,
+        mathematical verifiers, or golden references.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- 1. GPU Kernels, Native Software & Instrumentation -->
+    <section class="section-block" id="blackwell">
+      <div class="section-head">
+        <div class="section-head-left">
+          <h2 data-i18n="sys.s1.h2">GPU Kernels, Native Systems &amp; Instrumentation</h2>
+          <span class="section-sub" data-i18n="sys.s1.sub">Upstream C++/CUDA kernels, standalone native software, and custom scientific hardware</span>
+        </div>
+      </div>
+
+      <article class="cuda-feature">
+        <div>
+          <span class="kicker-line">Basalt · Blackwell <span class="mono no-upper">sm_120</span> · C++/CUDA</span>
+          <h3 data-i18n="sys.basalt.h3">Tensor-Core IQ3_S Kernels for Blackwell GPUs</h3>
+          <p data-i18n-html="sys.basalt.p">
+            On NVIDIA Blackwell (<code>sm_120</code>), 3-bit <code>IQ3_S</code> GEMM shifts across the roofline with batch size: single-token decode (<code>T = 1</code>) stays memory-bandwidth bound, while batched prefill moves toward the compute roof using a 128B-aligned 2&nbsp;KiB shared-memory codebook. Five merged upstream PRs ship this kernel stack plus Windows/WSL2 stability fixes.
+          </p>
+          <div class="pr-table">
+            <div class="pr-row">
+              <a class="pr-num" href="https://github.com/jesdga95/basalt/pull/1570" target="_blank" rel="noopener">#1570</a>
+              <span class="pr-desc" data-i18n="sys.pr.1570">Blackwell sm_120 Tensor-Core IQ3_S GEMM (2 KiB shared-memory codebook, fp64-verified on IQ3_S shapes within 40-shape suite)</span>
+              <span class="pr-tag" data-i18n="sys.pr.1570.tag">up to 2.82×</span>
+            </div>
+            <div class="pr-row">
+              <a class="pr-num" href="https://github.com/jesdga95/basalt/pull/1986" target="_blank" rel="noopener">#1986</a>
+              <span class="pr-desc" data-i18n-html="sys.pr.1986">Split query-projection IQ3_S kernel for ≥ 128 SMs, cutting qproj critical-path latency <span class="nowrap">20–24%</span></span>
+              <span class="pr-tag">1.26–1.32×</span>
+            </div>
+            <div class="pr-row">
+              <a class="pr-num" href="https://github.com/jesdga95/basalt/pull/1990" target="_blank" rel="noopener">#1990</a>
+              <span class="pr-desc" data-i18n="sys.pr.1990">Windows DllMain kernel-teardown deadlock &amp; Python pipe-close zombie process fixes</span>
+              <span class="pr-tag">Windows</span>
+            </div>
+            <div class="pr-row">
+              <a class="pr-num" href="https://github.com/jesdga95/basalt/pull/2088" target="_blank" rel="noopener">#2088</a>
+              <span class="pr-desc" data-i18n="sys.pr.2088">WSL2 pinned-memory cudaHostAlloc fallback, shared mapped_table helper &amp; fault-injection tests</span>
+              <span class="pr-tag">WSL2</span>
+            </div>
+            <div class="pr-row">
+              <a class="pr-num" href="https://github.com/jesdga95/basalt/pull/1989" target="_blank" rel="noopener">#1989</a>
+              <span class="pr-desc" data-i18n="sys.pr.1989">Laptop dGPU NVML enforced power-limit telemetry fallback</span>
+              <span class="pr-tag">NVML</span>
+            </div>
+          </div>
+          <div class="plate-links" style="margin-top:16px;">
+            <a href="https://github.com/jesdga95/basalt/pulls?q=is%3Apr+is%3Amerged+author%3ALkkisme" target="_blank" rel="noopener" data-i18n="sys.basalt.prs">Selected Merged PRs ↗</a>
+            <a href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener" data-i18n="sys.basalt.repo">Basalt Repository ↗</a>
+          </div>
+        </div>
+        <div class="bench-panel" aria-label="Blackwell IQ3_S kernel speedup across batch regimes">
+          <div class="bench-headline">
+            <span class="bench-big">2.82×</span>
+            <span class="bench-headline-sub" data-i18n="sys.bench.sub">Peak IQ3_S speedup vs DP4A (PR&nbsp;#1570)</span>
+          </div>
+          <div class="bench-plot">
+            <div class="bench-row">
+              <div class="bench-row-head">
+                <span data-i18n="sys.bench.r1">T = 224 Prefill (qkv 2560×10240, cold)</span>
+                <strong>2.82×</strong>
+              </div>
+              <div class="bench-track">
+                <span class="bench-tick" style="left: 33.33%;"></span>
+                <span class="bench-tick" style="left: 66.66%;"></span>
+                <div class="bench-fill is-accent" style="width: 94%;"></div>
+              </div>
+            </div>
+            <div class="bench-row">
+              <div class="bench-row-head">
+                <span data-i18n="sys.bench.r2">T = 128 Batch (range across shapes)</span>
+                <strong>1.22×–2.77×</strong>
+              </div>
+              <div class="bench-track">
+                <span class="bench-tick is-baseline" style="left: 33.33%;"></span>
+                <span class="bench-tick" style="left: 66.66%;"></span>
+                <div class="bench-range is-accent" style="left: 40.7%; width: 51.6%;"></div>
+              </div>
+            </div>
+            <div class="bench-row">
+              <div class="bench-row-head">
+                <span data-i18n="sys.bench.r3">DP4A Quantized Baseline (native_mmvq)</span>
+                <strong>1.00×</strong>
+              </div>
+              <div class="bench-track">
+                <span class="bench-tick is-baseline" style="left: 33.33%;"></span>
+                <span class="bench-tick" style="left: 66.66%;"></span>
+                <div class="bench-fill" style="width: 33.3%;"></div>
+              </div>
+            </div>
+            <div class="bench-row">
+              <div class="bench-row-head">
+                <span data-i18n="sys.bench.r4">T = 1 Decode (memory-bound range)</span>
+                <strong>0.63×–1.12×</strong>
+              </div>
+              <div class="bench-track">
+                <span class="bench-tick is-baseline" style="left: 33.33%;"></span>
+                <span class="bench-tick" style="left: 66.66%;"></span>
+                <div class="bench-range" style="left: 21.0%; width: 16.3%;"></div>
+              </div>
+            </div>
+            <div class="bench-axis">
+              <span>0×</span>
+              <span>1×</span>
+              <span>2×</span>
+              <span>3×</span>
+            </div>
+          </div>
+          <div class="bench-footnote" data-i18n-html="sys.bench.foot">
+            Measured on NVIDIA Blackwell (<code>sm_120</code>, RTX 5090 Laptop) in merged PR #1570, with range bars spanning the 9 newly enabled shapes.
+          </div>
+        </div>
+      </article>
+
+      <!-- 2x2 Visual + Text Cards: IRiSTM (Instrumentation Lead), WinGlide, ColabGlide, OLED + Orbits -->
+      <div class="sys-visual-grid cols-2">
+        <article class="sys-card">
+          <div class="sys-card-media is-full-bleed is-dark-art" data-lightbox data-lb-src="../assets/science-irstm-2026.jpg"
+               data-lb-title="IRiSTM — Mid-Infrared Ultrafast STM Platform"
+               data-lb-title-zh="IRiSTM — 飞秒中红外超高真空扫描隧道显微镜平台"
+               data-lb-caption="Built from bare lab space: UHV cryogenic STM + tunable fs mid-IR OPO/OPA coupling + automated action-spectroscopy acquisition."
+               data-lb-caption-zh="在 UCSD 从空实验室白手搭建：集成超高真空低温 STM、波长可调飞秒中红外光路耦合与自动作用谱采集链。"
+               data-lb-href="https://doi.org/10.1126/science.adz6643" data-lb-link="Read Science paper ↗" data-lb-link-zh="阅读 Science 论文 ↗">
+            <img src="../assets/science-irstm-2026.jpg" alt="IRiSTM mid-infrared femtosecond scanning tunneling microscopy platform">
+          </div>
+          <div class="sys-card-body">
+            <span class="kicker-line" data-i18n="sys.native3.k">Instrumentation · Optics · UHV Control</span>
+            <h4 data-i18n="sys.native3.h4">IRiSTM Single-Molecule Infrared Platform</h4>
+            <p data-i18n="sys.native3.p">
+              Built the UHV cryogenic STM chamber and free-space mid-IR optical coupling path from
+              bare lab space at UC San Diego, integrating tunable femtosecond pulses with automated
+              lock-in action-spectroscopy acquisition.
+            </p>
+            <div class="plate-links">
+              <a href="https://doi.org/10.1126/science.adz6643" target="_blank" rel="noopener"><span><em class="science-red">Science</em> DOI ↗</span></a>
+              <a href="https://doi.org/10.5061/dryad.cfxpnvxmn" target="_blank" rel="noopener">Dryad ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="sys-card">
+          <div class="sys-card-media is-winglide" data-lightbox data-lb-src="../assets/winglide-hero.jpg" data-lb-dark-src="../assets/winglide-hero-dark.png"
+               data-lb-title="WinGlide — Native Background Windows Automation"
+               data-lb-title-zh="WinGlide — 原生后台 Windows 自动化服务"
+               data-lb-caption="Conceptual hero overview for WinGlide. See the repository for live application screen recordings."
+               data-lb-caption-zh="WinGlide 概念主视觉，真实应用操作录屏见 GitHub 仓库。"
+               data-lb-href="https://winglide.dev/" data-lb-link="Open winglide.dev ↗" data-lb-link-zh="访问 winglide.dev ↗">
+            <img class="img-light" src="../assets/winglide-hero.jpg" alt="WinGlide native background Windows automation showcase">
+            <img class="img-dark" src="../assets/winglide-hero-dark.png" alt="WinGlide native background Windows automation showcase in dark theme">
+          </div>
+          <div class="sys-card-body">
+            <span class="kicker-line" data-i18n="sys.native1.k">Pure Rust · Win32 &amp; UI Automation</span>
+            <h4>WinGlide</h4>
+            <p data-i18n="sys.native1.p">
+              Routes Win32 messages and UI Automation invoke/value patterns directly to background
+              windows, pairing DPI-normalized accessibility tree snapshots with explicit foreground
+              fallback only when a target app rejects background input.
+            </p>
+            <div class="plate-links">
+              <a href="https://winglide.dev/" target="_blank" rel="noopener">winglide.dev ↗</a>
+              <a href="https://github.com/Lkkisme/winglide" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="sys-card">
+          <div class="sys-card-media is-full-bleed" data-lightbox data-lb-src="../assets/colabglide-relay-light.png" data-lb-dark-src="../assets/colabglide-relay-dark.png"
+               data-lb-title="ColabGlide — Checkpoint-Safe Multi-Day Colab GPU Runner"
+               data-lb-title-zh="ColabGlide — 断点安全的跨会话 Colab GPU 自动接力工具"
+               data-lb-caption="Single zero-unsafe Rust binary layering sequential H100/G4/A100 checkpoint handover, SHA-256 delta hardlink sync, orphan-VM cleanup, and an in-VM dead-man's switch over google-colab-cli."
+               data-lb-caption-zh="零 unsafe 纯 Rust 单文件命令行工具：在官方 google-colab-cli 之上实现多代 H100/G4/A100 断点接力、SHA-256 增量硬链接同步、孤儿卡清理与虚拟机内失联自毁退租。"
+               data-lb-href="https://github.com/Lkkisme/colabglide" data-lb-link="Open GitHub ↗" data-lb-link-zh="打开 GitHub ↗">
+            <img class="img-light" src="../assets/colabglide-relay-light.png" alt="ColabGlide multi-generation >24h GPU relay, SHA-256 hardlink delta sync, and dead-man's switch diagram">
+            <img class="img-dark" src="../assets/colabglide-relay-dark.png" alt="ColabGlide multi-generation >24h GPU relay, SHA-256 hardlink delta sync, and dead-man's switch diagram in dark theme">
+          </div>
+          <div class="sys-card-body">
+            <span class="kicker-line" data-i18n="sys.native4.k">Pure Rust · Multi-Day Colab GPU Relay</span>
+            <h4>ColabGlide</h4>
+            <p data-i18n="sys.native4.p">
+              Zero-unsafe Rust CLI (~1.2 MiB on Windows; macOS/Linux binaries) orchestrating
+              checkpoint-safe multi-day H100/G4/A100 training across Colab session limits with
+              SHA-256 delta hardlink snapshots, orphan-VM cleanup, and an in-VM dead-man's switch.
+            </p>
+            <div class="plate-links">
+              <a href="https://github.com/Lkkisme/colabglide" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://github.com/Lkkisme/colabglide/releases/latest" target="_blank" rel="noopener" data-i18n="sys.native4.rel">Releases ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="sys-card">
+          <div class="sys-card-media is-full-bleed" data-lightbox data-lb-src="../assets/droplet-systems.jpg" data-lb-dark-src="../assets/droplet-systems-dark.jpg"
+               data-lb-title="Sessile Droplet 3D Optics &amp; Dynamical Simulators"
+               data-lb-title-zh="OLED 水滴三维光追与非线性动力学模拟器"
+               data-lb-caption="GLSL ray-traced microcavity PenTile OLED refraction and real-time RK4 dynamical orbits."
+               data-lb-caption-zh="GLSL 微腔 PenTile OLED 水滴折射实时光追与经典三体/黑洞 RK4 动力学模拟。"
+               data-lb-href="https://lkkisme.github.io/sessile-droplet-optics/" data-lb-link="Open simulator ↗" data-lb-link-zh="打开模拟器 ↗">
+            <img class="img-light" src="../assets/droplet-systems.jpg" alt="Ray-traced 3D sessile droplet optics on an OLED panel">
+            <img class="img-dark" src="../assets/droplet-systems-dark.jpg" alt="Ray-traced 3D sessile droplet optics on an OLED panel in dark theme">
+          </div>
+          <div class="sys-card-body">
+            <span class="kicker-line" data-i18n="sys.native2.k">WebGL2 &amp; Real-Time Physics</span>
+            <h4 data-i18n="sys.native2.h4">Sessile Droplet Optics &amp; Orbit Simulators</h4>
+            <p data-i18n="sys.native2.p">
+              Standalone GLSL ray tracer modeling Cauchy dispersion and microcavity PenTile OLED
+              emission through a water droplet, paired with interactive RK4 three-body and black-hole orbit stages.
+            </p>
+            <div class="plate-links">
+              <a href="https://lkkisme.github.io/sessile-droplet-optics/" target="_blank" rel="noopener" data-i18n="optics.open_sim">Open simulator ↗</a>
+              <a href="https://github.com/Lkkisme/sessile-droplet-optics" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="../index.html#orbits" data-i18n="sys.native2.orbits">Live orbits →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Verifiable Scientific AI Benchmarks (2x2 Visual + Text Cards) -->
+    <section class="section-block" id="benchmarks">
+      <div class="section-head">
+        <div class="section-head-left">
+          <h2 data-i18n="sys.s2.h2">Verifiable Scientific AI Benchmarks</h2>
+          <span class="section-sub" data-i18n="sys.s2.sub">Self-checking physics, quantum chemistry, and executable research harnesses</span>
+        </div>
+      </div>
+
+      <div class="sys-visual-grid cols-2">
+        <article class="sys-card">
+          <div class="sys-card-media is-padded" data-lightbox data-lb-src="../assets/ale-chem-light.png" data-lb-dark-src="../assets/ale-chem-dark.png"
+               data-lb-title="ALE-CHEM-EXACT-BRACKET" data-lb-title-zh="ALE-CHEM-EXACT-BRACKET 可证双边能量界"
+               data-lb-caption="Explicit variational upper bound + dual SOS lower-bound certificate checked by an outward-rounded Rust verifier."
+               data-lb-caption-zh="显式变分上界 + 对偶平方和下界证书，由离线向外舍入纯 Rust 验证器核算。"
+               data-lb-href="https://ale-chemistry.org/problems/ale-chem-exact-bracket/index.html" data-lb-link="Open problem ↗" data-lb-link-zh="查看基准 ↗">
+            <img class="img-light" src="../assets/ale-chem-light.png" alt="ALE-CHEM variational upper bound and dual lower bound certification diagram">
+            <img class="img-dark" src="../assets/ale-chem-dark.png" alt="ALE-CHEM variational upper bound and dual lower bound certification diagram in dark theme">
+          </div>
+          <div class="sys-card-body">
+            <span class="kicker-line" data-i18n="sys.b1.k">Coordinator &amp; Benchmark Author</span>
+            <h4>ALE Physics &amp; ALE Chemistry</h4>
+            <p data-i18n="sys.b1.p">
+              Coordinate open-problem benchmark review across ALE Physics and ALE Chemistry and
+              authored ALE-CHEM-EXACT-BRACKET: agents submit variational upper bounds and dual
+              SOS lower-bound certificates checked by an outward-rounded Rust interval verifier
+              toward bracket width ≤ 1.6 mHa.
+            </p>
+            <div class="plate-links">
+              <a href="https://ale-chemistry.org/problems/ale-chem-exact-bracket/index.html" target="_blank" rel="noopener" data-i18n="sys.ale.prob">Problem ↗</a>
+              <a href="https://ale-chemistry.org/blog/2026/ale-chem-exact-bracket/index.html" target="_blank" rel="noopener" data-i18n="sys.ale.essay">Essay ↗</a>
+              <a href="https://ale-physics.org/" target="_blank" rel="noopener">ALE Physics ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="sys-card">
+          <div class="sys-card-media is-full-bleed" data-lightbox data-lb-src="../assets/papers/fig-science-tbs-2026.png"
+               data-lb-title="Terminal-Bench Science PR #887 — Single-Molecule IR Action Spectroscopy"
+               data-lb-title-zh="Terminal-Bench Science PR #887 — 单分子红外作用谱评测基准"
+               data-lb-caption="Published Science (2026) Fig. 1 showing the source ethynyl IR action-spectroscopy physics behind the PR #887 synthetic pyrrolidine benchmark."
+               data-lb-caption-zh="Science (2026) 原刊图 1：展示 PR #887 合成吡咯烷作用谱评测基准背后的单分子中红外实验物理。"
+               data-lb-href="https://github.com/harbor-framework/terminal-bench-science/pull/887" data-lb-link="Open Merged PR #887 ↗" data-lb-link-zh="查看已合并 PR #887 ↗">
+            <img class="img-light" src="../assets/tbs-verifier-light.png" alt="Terminal-Bench Science PR #887 single-molecule switching-rate and pyrrolidine isotopologue verification schematic">
+            <img class="img-dark" src="../assets/tbs-verifier-dark.png" alt="Terminal-Bench Science PR #887 single-molecule switching-rate and pyrrolidine isotopologue verification schematic in dark theme">
+          </div>
+          <div class="sys-card-body">
+            <span class="kicker-line" data-i18n="sys.b2.k">Merged Upstream Benchmark · PR #887</span>
+            <h4>Terminal-Bench Science</h4>
+            <p data-i18n="sys.b2.p">
+              Derived from the IRiSTM action-spectroscopy physics above: evaluates whether agents can
+              infer switching rates and assign pyrrolidine isotopologues from noisy tunneling-current
+              records with matched controls, scored against sealed references.
+            </p>
+            <div class="plate-links">
+              <a href="https://github.com/harbor-framework/terminal-bench-science/pull/887" target="_blank" rel="noopener" data-i18n="sys.b2.pr">Merged PR #887 ↗</a>
+              <a href="https://doi.org/10.5061/dryad.cfxpnvxmn" target="_blank" rel="noopener" data-i18n="sys.stm.dryad">Dryad Open Data ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="sys-card">
+          <div class="sys-card-media is-full-bleed" data-lightbox data-lb-src="../assets/papers/fig-scienceide-2026.jpg"
+               data-lb-title="SciTra &amp; ScienceIDE (PR #635)" data-lb-title-zh="SciTra 与 ScienceIDE 可执行第一性原理环境 (PR #635)"
+               data-lb-caption="Published five-stage ScienceIDE pipeline. PR #635 adds executable Quantum ESPRESSO DFT tasks checking SCF total energy, atomic forces, and crystal relaxation across 36 automated tests."
+               data-lb-caption-zh="ScienceIDE 原刊五阶段流程，PR #635 贡献可执行 Quantum ESPRESSO 第一性原理环境，通过 36 项自动检查核验自洽总能、原子受力与晶格弛豫。"
+               data-lb-href="https://github.com/aitofound/ScienceIDE_Env/pull/635" data-lb-link="Open PR #635 ↗" data-lb-link-zh="查看 PR #635 ↗">
+            <img class="img-light" src="../assets/scienceide-loop-light.png" alt="Executable Quantum ESPRESSO DFT 36-check pipeline schematic for SciTra and ScienceIDE PR #635">
+            <img class="img-dark" src="../assets/scienceide-loop-dark.png" alt="Executable Quantum ESPRESSO DFT 36-check pipeline schematic for SciTra and ScienceIDE PR #635 in dark theme">
+          </div>
+          <div class="sys-card-body">
+            <span class="kicker-line" data-i18n="sys.b3.k">Core Member &amp; Coauthor</span>
+            <h4>SciTra &amp; ScienceIDE</h4>
+            <p data-i18n="sys.b3.p">
+              Built executable Quantum ESPRESSO DFT tasks verifying SCF total-energy convergence,
+              atomic forces, and crystal relaxation with offline pseudopotentials for SciTra, plus
+              a merged 36-check suite in ScienceIDE (arXiv:2609.19134).
+            </p>
+            <div class="plate-links">
+              <a href="https://scitra.org/" target="_blank" rel="noopener">scitra.org ↗</a>
+              <a href="https://github.com/aitofound/ScienceIDE_Env/pull/635" target="_blank" rel="noopener" data-i18n="sys.b3.pr">ScienceIDE PR #635 ↗</a>
+              <a href="https://arxiv.org/abs/2609.19134" target="_blank" rel="noopener">arXiv ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="sys-card">
+          <div class="sys-card-media is-full-bleed" data-lightbox data-lb-src="../assets/papers/fig-smartgrids-2026.jpg"
+               data-lb-title="OpenRSI-Physics &amp; PowerAgent_LLM" data-lb-title-zh="OpenRSI-Physics 与 PowerAgent_LLM 求解器验真智能体"
+               data-lb-caption="Solver-grounded AC power-flow agent workflow checking risk-ranked dispatch actions against nonlinear IEEE transmission benchmarks (Applied Energy, 2026)."
+               data-lb-caption-zh="面向 IEEE 输电基准的交流潮流求解器验真智能体架构，在调度执行前核验热限值与母线电压越限（Applied Energy, 2026）。"
+               data-lb-href="https://github.com/Lkkisme/PowerAgent_LLM" data-lb-link="Open PowerAgent_LLM ↗" data-lb-link-zh="打开 PowerAgent_LLM ↗">
+            <img class="img-light" src="../assets/poweragent-loop-light.png" alt="PowerAgent LLM solver-grounded AC power-flow verification loop">
+            <img class="img-dark" src="../assets/poweragent-loop-dark.png" alt="PowerAgent LLM solver-grounded AC power-flow verification loop in dark theme">
+          </div>
+          <div class="sys-card-body">
+            <span class="kicker-line" data-i18n="sys.b4.k">Expert Reviewer &amp; Solver-Grounded Agents</span>
+            <h4>OpenRSI&#8209;Physics &amp; PowerAgent_LLM</h4>
+            <p data-i18n="sys.b4.p">
+              Expert Reviewer at OpenRSI-Physics auditing open-problem bounds and deterministic
+              checkers. Co-developed solver-grounded AC power-flow agents checked against nonlinear
+              IEEE transmission benchmarks (Applied Energy, 2026).
+            </p>
+            <div class="plate-links">
+              <a href="https://openrsi.foundation/openrsi-physics" target="_blank" rel="noopener">OpenRSI&#8209;Physics ↗</a>
+              <a href="https://github.com/Lkkisme/PowerAgent_LLM" target="_blank" rel="noopener">PowerAgent_LLM ↗</a>
+              <a href="https://arxiv.org/abs/2607.18147" target="_blank" rel="noopener">arXiv ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3. Industrial Metrology & Computational R&D (Visual + Text Engineering Cards) -->
+  <section class="band-plinth" id="metrology">
+    <div class="container section-block">
+      <div class="section-head">
+        <div class="section-head-left">
+          <h2 data-i18n="sys.s3.h2">Industrial Metrology &amp; Computational R&amp;D</h2>
+          <span class="section-sub" data-i18n="sys.s3.sub">Semiconductor 3D metrology, computational geometry, inverse laser physics, and agentic R&amp;D infrastructure (Applied Materials, 2026)</span>
+        </div>
+      </div>
+
+      <div class="amat-grid">
+        <article class="amat-card">
+          <div class="amat-card-media" data-lightbox
+               data-lb-src="../assets/metrology/metro-confocal-light.png"
+               data-lb-dark-src="../assets/metrology/metro-confocal-dark.png"
+               data-lb-title="3D Laser Confocal &amp; Panel Metrology"
+               data-lb-title-zh="三维激光共聚焦与整板量测"
+               data-lb-caption="3D Cu-pillar surface topography with blank-kerf skipping (~4×) and focus-plane Z-lock (~3.8×, combined 15×) plus local-EDT warpage subtraction across 310×310 mm panels."
+               data-lb-caption-zh="面向 310×310 mm 面板的三维铜柱表面形貌、空白区域跳扫（约 4×）与焦面预测锁定（约 3.8×，合计 15×）及局部 EDT 面板翘曲基线扣除。">
+            <img class="img-light" src="../assets/metrology/metro-confocal-light.png" alt="3D confocal Cu-pillar topography with blank-kerf skip path and local-EDT warpage subtraction profile">
+            <img class="img-dark" src="../assets/metrology/metro-confocal-dark.png" alt="3D confocal Cu-pillar topography with blank-kerf skip path and local-EDT warpage subtraction profile in dark theme">
+          </div>
+          <div class="amat-card-body">
+            <h3 data-i18n="sys.am1.t">3D Laser Confocal &amp; Panel Metrology</h3>
+            <p data-i18n="sys.am1.p">
+              Full-panel confocal scans waste most time over blank kerfs and warped planes. Built
+              unattended C#/WPF blank-region skipping, focus-plane prediction, and local-EDT bump
+              coplanarity analytics across 310×310 mm panels.
+            </p>
+            <div class="amat-card-foot">
+              <div class="amat-metric" data-i18n-html="sys.am1.m"><span class="m-chip">~2 mo → 4 days</span><span class="m-chip">&gt;18,600 scans</span><span class="m-chip">130K bumps/panel</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="amat-card">
+          <div class="amat-card-media" data-lightbox
+               data-lb-src="../assets/metrology/metro-oasis-light.png"
+               data-lb-dark-src="../assets/metrology/metro-oasis-dark.png"
+               data-lb-title="SEMI P39 OASIS Geometry Engine"
+               data-lb-title-zh="SEMI P39 OASIS 版图几何引擎"
+               data-lb-caption="Zero-dependency byte-level OASIS mask parser and chunked Path2D renderer (0 DBU across 20/20 KLayout goldens), paired with a heuristic lattice-to-outline contour tracer (IoU 0.953)."
+               data-lb-caption-zh="零依赖字节级 OASIS 掩模解析器与分块 Path2D 渲染器（20/20 KLayout 金标准 0 DBU），搭配启发式点阵正交轮廓追踪器（IoU 0.953）。">
+            <img class="img-light" src="../assets/metrology/metro-oasis-light.png" alt="SEMI P39 OASIS 5-layer optical mask blueprint with reconstructed orthogonal boundaries and log-scale render latency">
+            <img class="img-dark" src="../assets/metrology/metro-oasis-dark.png" alt="SEMI P39 OASIS 5-layer optical mask blueprint with reconstructed orthogonal boundaries and log-scale render latency in dark theme">
+          </div>
+          <div class="amat-card-body">
+            <h3 data-i18n="sys.am2.t">SEMI P39 OASIS Geometry Engine</h3>
+            <p data-i18n="sys.am2.p">
+              In-browser SVG mask views stall on dense 45K-ring full-reticle layouts. Built a
+              zero-dependency byte-level OASIS parser and chunked Path2D renderer verified against
+              KLayout goldens, paired with an orthogonal lattice-to-outline tracer.
+            </p>
+            <div class="amat-card-foot">
+              <div class="amat-metric" data-i18n-html="sys.am2.m"><span class="m-chip">9,653 → 7.4 ms (~1,300×)</span><span class="m-chip">Parser: 0 DBU (20/20)</span><span class="m-chip">Tracer: IoU 0.953</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="amat-card">
+          <div class="amat-card-media" data-lightbox
+               data-lb-src="../assets/metrology/metro-tem-light.png"
+               data-lb-dark-src="../assets/metrology/metro-tem-dark.png"
+               data-lb-title="3D-Memory TEM AI &amp; Sub-nm Roughness"
+               data-lb-title-zh="3D-Memory TEM 多层 AI 与亚纳米粗糙度"
+               data-lb-caption="Multi-tier Si/SiGe TEM cross-section with bilateral recess tracing across 40 lots and zoomed trunk-first dual-wall Viterbi/DP subpixel sidewall profile (0.017 nm resampling sensitivity σ)."
+               data-lb-caption-zh="3D-Memory 多层 Si/SiGe 透射电镜截片、40 批次双侧凹槽亚像素轮廓追踪与局部放大双壁 Viterbi 侧壁剖面（0.017 nm 重采样灵敏度 σ）。">
+            <img class="img-light" src="../assets/metrology/metro-tem-light.png" alt="Multi-tier 3D-memory TEM cross-section with bilateral recess contour traces and zoomed dual-wall Viterbi sidewall roughness">
+            <img class="img-dark" src="../assets/metrology/metro-tem-dark.png" alt="Multi-tier 3D-memory TEM cross-section with bilateral recess contour traces and zoomed dual-wall Viterbi sidewall roughness in dark theme">
+          </div>
+          <div class="amat-card-body">
+            <h3 data-i18n="sys.am5.t">3D-Memory TEM AI &amp; Sub-nm Roughness</h3>
+            <p data-i18n="sys.am5.p">
+              Manual TEM metrology cannot scale across hundred-tier memory stacks. Combined YOLO11n
+              structural priors with constrained dual-wall Viterbi/DP tracking to measure bilateral
+              recess and sidewall roughness in physical nanometers.
+            </p>
+            <div class="amat-card-foot">
+              <div class="amat-metric" data-i18n-html="sys.am5.m"><span class="m-chip">40 lots (~100 tiers)</span><span class="m-chip">P/R 0.986/0.991</span><span class="m-chip">0.017 nm resampling σ</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="amat-card">
+          <div class="amat-card-media" data-lightbox
+               data-lb-src="../assets/metrology/metro-wafer-light.png"
+               data-lb-dark-src="../assets/metrology/metro-wafer-dark.png"
+               data-lb-title="Dark-Field Defect &amp; Optical-CD Analytics"
+               data-lb-title-zh="暗场晶圆缺陷与 360 射线光学 CD"
+               data-lb-caption="300 mm 28-attribute KLARF 1.2 2D Gaussian KDE defect density map targeting SEM/EDS review, paired with 360-ray polar Kasa subpixel circle-fit optical CD."
+               data-lb-caption-zh="含 28 项标准字段的 300 mm KLARF 1.2 二维核密度缺陷图对接 SEM/EDS 复检，结合 360 射线极坐标 Kasa 亚像素圆拟合光学 CD。">
+            <img class="img-light" src="../assets/metrology/metro-wafer-light.png" alt="300 mm KLARF 1.2 wafer defect density map paired with 360-ray polar subpixel Kasa circle-fit optical CD">
+            <img class="img-dark" src="../assets/metrology/metro-wafer-dark.png" alt="300 mm KLARF 1.2 wafer defect density map paired with 360-ray polar subpixel Kasa circle-fit optical CD in dark theme">
+          </div>
+          <div class="amat-card-body">
+            <h3 data-i18n="sys.am3.t">Dark-Field Defect &amp; Optical-CD Analytics</h3>
+            <p data-i18n="sys.am3.p">
+              High-volume dark-field inspection floods review tools with nuisance hits. Built optical
+              particle screening exporting 28-attribute KLARF 1.2 defect maps for targeted SEM/EDS
+              review, plus 360-ray polar subpixel circle fitting for pillar CD.
+            </p>
+            <div class="amat-card-foot">
+              <div class="amat-metric" data-i18n-html="sys.am3.m"><span class="m-chip">72,000+ images</span><span class="m-chip">181,547 pillars</span><span class="m-chip">KLARF 1.2</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="amat-card">
+          <div class="amat-card-media" data-lightbox
+               data-lb-src="../assets/metrology/metro-laser-light.png"
+               data-lb-dark-src="../assets/metrology/metro-laser-dark.png"
+               data-lb-title="Inverse Laser Dose-Map &amp; Thermal Physics"
+               data-lb-title-zh="激光背面应力反演与热累积物理"
+               data-lb-caption="Three-regime 300 mm wafer sweep: incoming Zernike curvature (3σ = 20.9 nm/mm²), Kirchhoff-plate Projected-FISTA flattening (−86% 3σ), and uncooled multi-spot thermal overshoot (2.58× vs 1-spot)."
+               data-lb-caption-zh="三工况 300 mm 晶圆物理对照：初始 Zernike 曲率（3σ = 20.9 nm/mm²）、Kirchhoff 薄板投影 FISTA 曲率压降（−86% 3σ）与未冷却多点热累积过冲（2.58× 相对单点）。">
+            <img class="img-light" src="../assets/metrology/metro-laser-light.png" alt="Three-wafer triptych comparing incoming Zernike curvature, Projected-FISTA flattening (-86% 3sigma), and 2.58x uncooled thermal overshoot">
+            <img class="img-dark" src="../assets/metrology/metro-laser-dark.png" alt="Three-wafer triptych comparing incoming Zernike curvature, Projected-FISTA flattening (-86% 3sigma), and 2.58x uncooled thermal overshoot in dark theme">
+          </div>
+          <div class="amat-card-body">
+            <h3 data-i18n="sys.am4.t">Inverse Laser Dose-Map &amp; Thermal Physics</h3>
+            <p data-i18n="sys.am4.p">
+              Backside laser stress shaping trades off wafer flattening against multi-spot heat
+              buildup. Built a box-constrained projected-FISTA FFT forward/adjoint solver to flatten
+              curvature under Kirchhoff-plate limits and diagnose uncooled thermal overshoot.
+            </p>
+            <div class="amat-card-foot">
+              <div class="amat-metric" data-i18n-html="sys.am4.m"><span class="m-chip">−86% 3σ curvature</span><span class="m-chip">2.58× thermal overshoot</span><span class="m-chip">Kirchhoff FFT</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="amat-card">
+          <div class="amat-card-media" data-lightbox
+               data-lb-src="../assets/metrology/metro-guards-light.png"
+               data-lb-dark-src="../assets/metrology/metro-guards-dark.png"
+               data-lb-title="Agentic R&amp;D Loop &amp; Replay-Scored Guards"
+               data-lb-title-zh="智能体研发闭环与回放门禁护栏"
+               data-lb-caption="Four deterministic runtime guards tuned via historical replay of 18,071 tool calls (925 → 183 → 0 false blocks while preserving all seeded hazard blocks), paired with HITL active-learning convergence across 3,573 verified boxes."
+               data-lb-caption-zh="4 道确定性运行时护栏经 18,071 次历史工具调用回放迭代调优（在保留全部预设危险拦截前提下将误拦从 925 压降至 0），搭配 3,573 校验框的人在环路主动学习收敛曲线。">
+            <img class="img-light" src="../assets/metrology/metro-guards-light.png" alt="Four-stage replay-scored agentic guard pipeline with false-block elimination curve (925 to 0) and HITL precision/recall convergence">
+            <img class="img-dark" src="../assets/metrology/metro-guards-dark.png" alt="Four-stage replay-scored agentic guard pipeline with false-block elimination curve (925 to 0) and HITL precision/recall convergence in dark theme">
+          </div>
+          <div class="amat-card-body">
+            <h3 data-i18n="sys.am6.t">Agentic R&amp;D Loop &amp; Replay-Scored Guards</h3>
+            <p data-i18n="sys.am6.p">
+              Labeling bottlenecks and noisy command gates both slow metrology R&amp;D. Built a 6-group
+              desktop HITL workbench feeding the vision detectors above, and tuned 4 deterministic
+              runtime guards across 18,071 replayed tool calls while passing every seeded hazard check.
+            </p>
+            <div class="amat-card-foot">
+              <div class="amat-metric" data-i18n-html="sys.am6.m"><span class="m-chip">18,071 replay calls</span><span class="m-chip">0 false blocks on replay</span><span class="m-chip">3,573 verified boxes</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Kangkai Liang</span>
+      <div class="footer-nav">
+        <a href="../index.html" data-i18n="nav.overview">Overview</a>
+        <a href="../research/index.html" data-i18n="nav.research">Research</a>
+        <a href="index.html" aria-current="page" data-i18n="nav.systems">Systems</a>
+        <a href="../about/index.html" data-i18n="nav.about">About</a>
+        <span class="footer-sep" aria-hidden="true"></span>
+        <button class="email-copy-btn" type="button" data-copy-email><span class="email-label" data-i18n="link.email">Email</span></button>
+        <a href="https://github.com/Lkkisme" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://scholar.google.com/citations?user=4I97p_oAAAAJ" target="_blank" rel="noopener" data-i18n="footer.scholar">Scholar ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../i18n.js"></script>
+  <script src="../motion.js"></script>
+</body>
+</html>
